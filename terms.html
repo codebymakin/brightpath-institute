@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions — BrightPath Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0B2545; --teal:#0D9488; --gold:#D4A017; --bg:#F8FAFC; --card:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E2E8F0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    [dir="rtl"] body, [dir="rtl"] { font-family:'Noto Sans Thaana','Inter',sans-serif; }
+    header { background:var(--navy); color:#fff; padding:18px 20px; border-bottom:3px solid var(--gold); }
+    .wrap { max-width:860px; margin:0 auto; padding:0 16px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; color:#fff; text-decoration:none; }
+    .badge { width:34px; height:34px; border-radius:999px; background:var(--teal); border:2px solid var(--gold); display:grid; place-items:center; font-size:0.85rem; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    button, a.btn { cursor:pointer; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.1); color:#fff; padding:8px 13px; border-radius:8px; font-size:0.9rem; text-decoration:none; font-weight:600; }
+    button:hover, a.btn:hover { background:var(--teal); border-color:var(--teal); }
+    main { padding:32px 0 56px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; box-shadow:0 6px 24px rgba(11,37,69,.06); }
+    h1 { margin:0 0 6px; color:var(--navy); font-size:1.75rem; }
+    .meta { color:var(--muted); font-size:0.9rem; margin-bottom:24px; }
+    h2 { color:var(--navy); font-size:1.15rem; margin:24px 0 8px; border-left:4px solid var(--gold); padding-left:10px; }
+    [dir="rtl"] h2 { border-left:none; border-right:4px solid var(--gold); padding-left:0; padding-right:10px; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    [dir="rtl"] ul { padding-left:0; padding-right:20px; }
+    .callout { margin-top:24px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; padding:14px 16px; color:#78350F; }
+    a.link { color:var(--navy); font-weight:700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./index.html">
+        <span class="badge">BP</span>
+        <span data-i18n="brand">BrightPath Institute</span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="./index.html" data-i18n="home">Back to Home</a>
+        <a class="btn" href="./privacy.html" data-i18n="privacyLink">Privacy Policy</a>
+        <button type="button" id="langBtn" onclick="toggleLang()">ދިވެހި</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article class="card">
+        <h1 data-i18n="title">Terms &amp; Conditions</h1>
+        <div class="meta" data-i18n="meta">Effective Date: December 2026 · BrightPath Institute (Maldives)</div>
+
+        <p data-i18n="intro">By registering a student with BrightPath Institute, parents or guardians agree to the enrollment, fee, and conduct terms below.</p>
+
+        <h2 data-i18n="h1">1. Monthly Fees &amp; Payments</h2>
+        <ul>
+          <li data-i18n="f1">Grades 3–5: MVR 350 per month</li>
+          <li data-i18n="f2">Grades 6–7: MVR 400 per month</li>
+          <li data-i18n="f3">Grade 8: MVR 450 per month</li>
+          <li data-i18n="f4">Special Private 1-on-1 Class: MVR 700 per month</li>
+          <li data-i18n="f5">Payments are settled via Bank of Maldives (BML) and confirmed by sharing the transfer slip on WhatsApp.</li>
+        </ul>
+
+        <h2 data-i18n="h2">2. Enrollment, Attendance &amp; Rescheduling</h2>
+        <ul>
+          <li data-i18n="a1">Seats are confirmed once registration details and monthly payment are verified.</li>
+          <li data-i18n="a2">Please notify teachers in advance for absences; make-up arrangements depend on teacher availability (Ifsha, Alvin, or Ahoo).</li>
+        </ul>
+
+        <h2 data-i18n="h3">3. Conduct &amp; Refunds</h2>
+        <p data-i18n="cnd">Students must maintain respectful behavior during online sessions. Tuition fees are generally non-refundable once a billing cycle begins, except in cases where BrightPath Institute cancels a confirmed class without replacement.</p>
+
+        <div class="callout">
+          <strong data-i18n="contactTitle">Registrations &amp; Support:</strong>
+          <span data-i18n="contactBody">Contact BrightPath Institute on WhatsApp at </span>
+          <a class="link" href="https://wa.me/9607490142" target="_blank" rel="noopener">+960 7490142</a>.
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        dir: 'ltr', lang: 'en', btn: 'ދިވެހި',
+        brand: 'BrightPath Institute', home: 'Back to Home', privacyLink: 'Privacy Policy',
+        title: 'Terms & Conditions', meta: 'Effective Date: December 2026 · BrightPath Institute (Maldives)',
+        intro: 'By registering a student with BrightPath Institute, parents or guardians agree to the enrollment, fee, and conduct terms below.',
+        h1: '1. Monthly Fees & Payments',
+        f1: 'Grades 3–5: MVR 350 per month', f2: 'Grades 6–7: MVR 400 per month', f3: 'Grade 8: MVR 450 per month',
+        f4: 'Special Private 1-on-1 Class: MVR 700 per month',
+        f5: 'Payments are settled via Bank of Maldives (BML) and confirmed by sharing the transfer slip on WhatsApp.',
+        h2: '2. Enrollment, Attendance & Rescheduling',
+        a1: 'Seats are confirmed once registration details and monthly payment are verified.',
+        a2: 'Please notify teachers in advance for absences; make-up arrangements depend on teacher availability (Ifsha, Alvin, or Ahoo).',
+        h3: '3. Conduct & Refunds',
+        cnd: 'Students must maintain respectful behavior during online sessions. Tuition fees are generally non-refundable once a billing cycle begins, except in cases where BrightPath Institute cancels a confirmed class without replacement.',
+        contactTitle: 'Registrations & Support:', contactBody: 'Contact BrightPath Institute on WhatsApp at '
+      },
+      dv: {
+        dir: 'rtl', lang: 'dv', btn: 'English',
+        brand: 'ބްރައިޓްޕާތު އިންސްޓިޓިއުޓް', home: 'ފުރަތަމަ ސަފުޙާއަށް', privacyLink: 'ޒާތީ މަޢުލޫމާތުގެ ސިޔާސަތު',
+        title: 'ޝަރުޠުތަކާއި ޤަވާޢިދު', meta: 'ޢަމަލުކުރަން ފެށި ތާރީޚު: ޑިސެމްބަރު 2026 · ބްރައިޓްޕާތު އިންސްޓިޓިއުޓް (ދިވެހިރާއްޖެ)',
+        intro: 'ބްރައިޓްޕާތު އިންސްޓިޓިއުޓްގައި ދަރިވަރަކު ރަޖިސްޓަރީ ކުރުމުން، ތިރީގައިވާ ފީ އާއި ސުލޫކީ ޝަރުޠުތަކަށް ބެލެނިވެރިން އެއްބަސްވެއެވެ.',
+        h1: '1. މަހު ފީ އަދި ފައިސާ ދެއްކުން',
+        f1: 'ގްރޭޑް 3–5: މަހަކު 350 ރުފިޔާ', f2: 'ގްރޭޑް 6–7: މަހަކު 400 ރުފިޔާ', f3: 'ގްރޭޑް 8: މަހަކު 450 ރުފިޔާ',
+        f4: 'ޚާއްޞަ ޕްރައިވެޓް 1-އޮން-1 ކްލާސް: މަހަކު 700 ރުފިޔާ',
+        f5: 'ފައިސާ ދައްކާނީ ބީއެމްއެލް (BML) މެދުވެރިކޮށް، ސްލިޕް ވަޓްސްއެޕް ކޮށްގެންނެވެ.',
+        h2: '2. ރަޖިސްޓަރީ، ޙާޟިރީ އަދި ބަދަލުކުރުން',
+        a1: 'ރަޖިސްޓަރީ މަޢުލޫމާތާއި ފީ ކަށަވަރުވުމުން ޖާގަ ހަމަޖެހޭނެއެވެ.',
+        a2: 'ކްލާހަށް ނާދެވޭނަމަ ކުރިން އަންގަންވާނެއެވެ؛ ބަދަލު ކްލާސް ހަމަޖެހޭނީ ޓީޗަރުންގެ (އިފްޝާ، އަލްވިން، އަހޫ) ވަގުތަށް ބަލައެވެ.',
+        h3: '3. ސުލޫކު އަދި ރީފަންޑް',
+        cnd: 'އޮންލައިން ކްލާސްތަކުގައި ރިވެތި އަޚުލާޤު ހިފަހައްޓަންވާނެއެވެ. ފީ ދެއްކުމަށްފަހު އާންމުކޮށް ރީފަންޑެއް ނުލިބޭނެއެވެ.',
+        contactTitle: 'ރަޖިސްޓަރީ އަދި އެހީތެރިކަން:', contactBody: 'ބްރައިޓްޕާތު އިންސްޓިޓިއުޓްއާ ވަޓްސްއެޕް މެދުވެރިކޮށް ގުޅުއްވާ: '
+      }
+    };
+    let current = 'en';
+    function toggleLang() {
+      current = current === 'en' ? 'dv' : 'en';
+      const d = copy[current];
+      document.documentElement.dir = d.dir;
+      document.documentElement.lang = d.lang;
+      document.getElementById('langBtn').textContent = d.btn;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (d[key]) el.textContent = d[key];
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BrightPath Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0B2545; --teal:#0D9488; --gold:#D4A017; --bg:#F8FAFC; --card:#FFFFFF; --text:#0F172A; --muted:#475569; --border:#E2E8F0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    [dir="rtl"] body, [dir="rtl"] { font-family:'Noto Sans Thaana','Inter',sans-serif; }
+    header { background:var(--navy); color:#fff; padding:18px 20px; border-bottom:3px solid var(--gold); }
+    .wrap { max-width:860px; margin:0 auto; padding:0 16px; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem; color:#fff; text-decoration:none; }
+    .badge { width:34px; height:34px; border-radius:999px; background:var(--teal); border:2px solid var(--gold); display:grid; place-items:center; font-size:0.85rem; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+    button, a.btn { cursor:pointer; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.1); color:#fff; padding:8px 13px; border-radius:8px; font-size:0.9rem; text-decoration:none; font-weight:600; }
+    button:hover, a.btn:hover { background:var(--teal); border-color:var(--teal); }
+    main { padding:32px 0 56px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; box-shadow:0 6px 24px rgba(11,37,69,.06); }
+    h1 { margin:0 0 6px; color:var(--navy); font-size:1.75rem; }
+    .meta { color:var(--muted); font-size:0.9rem; margin-bottom:24px; }
+    h2 { color:var(--navy); font-size:1.15rem; margin:24px 0 8px; border-left:4px solid var(--teal); padding-left:10px; }
+    [dir="rtl"] h2 { border-left:none; border-right:4px solid var(--teal); padding-left:0; padding-right:10px; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    [dir="rtl"] ul { padding-left:0; padding-right:20px; }
+    .callout { margin-top:24px; background:#F0FDFA; border:1px solid #99F6E4; border-radius:10px; padding:14px 16px; color:#134E4A; }
+    a.link { color:var(--teal); font-weight:600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./index.html">
+        <span class="badge">BP</span>
+        <span data-i18n="brand">BrightPath Institute</span>
+      </a>
+      <div class="actions">
+        <a class="btn" href="./index.html" data-i18n="home">Back to Home</a>
+        <a class="btn" href="./terms.html" data-i18n="termsLink">Terms &amp; Conditions</a>
+        <button type="button" id="langBtn" onclick="toggleLang()">ދިވެހި</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article class="card">
+        <h1 data-i18n="title">Privacy Policy</h1>
+        <div class="meta" data-i18n="meta">Effective Date: December 2026 · BrightPath Institute (Maldives)</div>
+
+        <p data-i18n="intro">BrightPath Institute respects the privacy of students and parents across the Maldives. This policy explains what information we collect when you register for online tuition and how we protect it.</p>
+
+        <h2 data-i18n="h1">1. Information We Collect</h2>
+        <ul>
+          <li data-i18n="c1">Student name, grade tier (Grades 3–5, Grades 6–7, Grade 8, or Special Private 1-on-1), and selected subjects.</li>
+          <li data-i18n="c2">Preferred teacher selection and parent/guardian WhatsApp contact number.</li>
+          <li data-i18n="c3">Bank of Maldives (BML) payment confirmation details or transfer slips shared for monthly tuition verification.</li>
+        </ul>
+
+        <h2 data-i18n="h2">2. How We Use Your Information</h2>
+        <ul>
+          <li data-i18n="u1">Assigning classes, schedules, and study materials.</li>
+          <li data-i18n="u2">Confirming monthly fee payments (MVR 350, MVR 400, MVR 450, or MVR 700) and sending class updates on WhatsApp.</li>
+          <li data-i18n="u3">Internal partner operations and accounting among Makin (Ops/Tech/Accounting) and teachers Ifsha, Alvin, and Ahoo.</li>
+        </ul>
+
+        <h2 data-i18n="h3">3. Data Sharing &amp; Retention</h2>
+        <p data-i18n="ret">We never sell, rent, or trade student or parent data with third-party advertisers. Records are kept only as long as needed for active enrollment and accounting, and you can request deletion via WhatsApp once balances are settled.</p>
+
+        <div class="callout">
+          <strong data-i18n="contactTitle">Privacy Requests &amp; Contact:</strong>
+          <span data-i18n="contactBody">Message Makin at BrightPath Institute on WhatsApp at </span>
+          <a class="link" href="https://wa.me/9607490142" target="_blank" rel="noopener">+960 7490142</a>.
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        dir: 'ltr', lang: 'en', btn: 'ދ
