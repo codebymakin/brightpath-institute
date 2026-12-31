@@ -43,7 +43,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 25, 47, 0.92);
+      background: rgba(7, 25, 47, 0.95);
       backdrop-filter: blur(12px);
       color: #fff;
       border-bottom: 2px solid rgba(212, 160, 23, 0.7);
@@ -112,38 +112,42 @@
       font-weight: 700;
       font-size: 0.88rem;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
     .lang-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-1px); }
 
     @media (max-width: 760px) {
       .nav {
-        flex-wrap: nowrap;
-        gap: 10px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px 10px;
         padding: 10px 0;
       }
       .brand {
         font-size: 0.98rem;
         gap: 8px;
-        flex-shrink: 0;
       }
       .logo-frame {
         width: 40px;
         height: 40px;
       }
       .nav-links {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 12px;
-        padding-bottom: 2px;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        overflow: visible;
       }
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a,
-      .lang-btn {
+      .nav-links a {
+        text-align: center;
+        font-size: 0.78rem;
+        padding: 6px 4px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
         white-space: nowrap;
-        font-size: 0.84rem;
-        flex-shrink: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .nav-links a[href$=".html"] { display: none; }
       .hero { padding: 48px 0 44px; }
@@ -562,6 +566,7 @@
         </span>
         <span data-i18n="brand">BrightPath Institute</span>
       </a>
+      <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">ދިވެހި</button>
       <nav class="nav-links">
         <a href="#pricing" data-i18n="navPricing">Fees</a>
         <a href="#how" data-i18n="navHow">How It Works</a>
@@ -569,7 +574,6 @@
         <a href="#register" data-i18n="navRegister">Register</a>
         <a href="./privacy.html" data-i18n="privacyLink">Privacy Policy</a>
         <a href="./terms.html" data-i18n="termsLink">Terms &amp; Conditions</a>
-        <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">ދިވެހި</button>
       </nav>
     </div>
   </header>
