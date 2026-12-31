@@ -115,6 +115,40 @@
     }
     .lang-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-1px); }
 
+    @media (max-width: 760px) {
+      .nav {
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding: 10px 0;
+      }
+      .brand {
+        font-size: 0.98rem;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .logo-frame {
+        width: 40px;
+        height: 40px;
+      }
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 12px;
+        padding-bottom: 2px;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a,
+      .lang-btn {
+        white-space: nowrap;
+        font-size: 0.84rem;
+        flex-shrink: 0;
+      }
+      .nav-links a[href$=".html"] { display: none; }
+      .hero { padding: 48px 0 44px; }
+    }
+
     /* Hero */
     .hero {
       position: relative;
