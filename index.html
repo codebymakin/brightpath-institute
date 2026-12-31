@@ -11,10 +11,13 @@
     :root {
       --navy: #0B2545;
       --navy-2: #13315C;
+      --navy-deep: #07192F;
       --teal: #0D9488;
       --teal-dark: #0F766E;
+      --teal-glow: rgba(13, 148, 136, 0.25);
       --gold: #D4A017;
-      --bg: #F8FAFC;
+      --gold-light: #FDE68A;
+      --bg: #F4F7FB;
       --card: #FFFFFF;
       --text: #0F172A;
       --muted: #475569;
@@ -28,20 +31,22 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
     [dir="rtl"], [dir="rtl"] body {
       font-family: 'Noto Sans Thaana', 'Inter', sans-serif;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(11, 37, 69, 0.96);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(7, 25, 47, 0.92);
+      backdrop-filter: blur(12px);
       color: #fff;
-      border-bottom: 3px solid var(--gold);
+      border-bottom: 2px solid rgba(212, 160, 23, 0.7);
     }
     .nav {
       display: flex;
@@ -58,7 +63,8 @@
       color: #fff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
     }
     .logo-frame {
       width: 52px;
@@ -70,9 +76,11 @@
       place-items: center;
       overflow: hidden;
       border: 2px solid var(--gold);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 16px rgba(212, 160, 23, 0.35);
       flex-shrink: 0;
+      transition: transform 0.2s ease;
     }
+    .brand:hover .logo-frame { transform: scale(1.06); }
     .logo-img {
       width: 100%;
       height: 100%;
@@ -89,179 +97,398 @@
     .nav-links a {
       color: rgba(255,255,255,0.9);
       text-decoration: none;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 600;
+      transition: color 0.15s ease;
     }
-    .nav-links a:hover { color: #FDE68A; }
+    .nav-links a:hover { color: var(--gold-light); }
     .lang-btn {
       cursor: pointer;
-      border: 1px solid var(--gold);
+      border: 1.5px solid var(--gold);
       background: rgba(212, 160, 23, 0.16);
       color: #FEF3C7;
-      padding: 7px 14px;
-      border-radius: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
     }
-    .lang-btn:hover { background: var(--gold); color: var(--navy); }
+    .lang-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-1px); }
 
+    /* Hero */
     .hero {
-      background: radial-gradient(circle at top right, rgba(13, 148, 136, 0.28), transparent 55%),
-                  linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(13, 148, 136, 0.38), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(212, 160, 23, 0.22), transparent 42%),
+        linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 52%, var(--navy-2) 100%);
       color: #fff;
-      padding: 64px 0 56px;
+      padding: 72px 0 64px;
+      overflow: hidden;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 28px;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 32px;
       align-items: center;
+      position: relative;
+      z-index: 2;
     }
-    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 840px) { .hero-grid { grid-template-columns: 1fr; } }
     .pill {
-      display: inline-block;
-      background: rgba(13, 148, 136, 0.25);
-      border: 1px solid rgba(212, 160, 23, 0.65);
-      color: #FDE68A;
-      padding: 5px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      color: var(--gold-light);
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2DD4BF;
+      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.25);
     }
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.4vw, 3.1rem);
       line-height: 1.15;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
+    .hero h1 .accent { color: var(--gold-light); }
     .hero p {
-      margin: 0 0 24px;
-      color: rgba(255,255,255,0.88);
-      font-size: 1.04rem;
+      margin: 0 0 26px;
+      color: rgba(255,255,255,0.86);
+      font-size: 1.06rem;
+      max-width: 560px;
     }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn-primary {
-      background: var(--teal);
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
       color: #fff;
       text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 13px 22px;
+      border-radius: 11px;
       font-weight: 700;
-      border: 2px solid var(--teal);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(13, 148, 136, 0.45); }
     .btn-secondary {
-      background: transparent;
+      background: rgba(255,255,255,0.06);
       color: #fff;
       text-decoration: none;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 13px 22px;
+      border-radius: 11px;
       font-weight: 700;
-      border: 1.5px solid rgba(255,255,255,0.35);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: all 0.16s ease;
     }
-    .btn-secondary:hover { border-color: var(--gold); color: #FDE68A; }
+    .btn-secondary:hover { border-color: var(--gold-light); color: var(--gold-light); background: rgba(212,160,23,0.1); }
 
     .hero-card {
       background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 16px;
-      padding: 22px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-top: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
     }
-    .hero-card h2 { margin: 0 0 12px; font-size: 1.1rem; color: #FDE68A; }
+    .hero-card h2 { margin: 0 0 14px; font-size: 1.08rem; color: var(--gold-light); }
     .hero-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-    .hero-card li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.18); padding-bottom: 8px; font-size: 0.95rem; }
-    .hero-card li:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-card li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      font-size: 0.95rem;
+    }
+    .hero-card li strong { color: #5EEAD4; }
+    .hero-card li.vip {
+      background: linear-gradient(90deg, rgba(212,160,23,0.22), rgba(13,148,136,0.18));
+      border: 1px solid rgba(253, 230, 138, 0.45);
+    }
+    .hero-card li.vip strong { color: var(--gold-light); }
 
-    section { padding: 56px 0; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.75rem; }
-    .section-head p { margin: 0; color: var(--muted); }
+    /* Trust strip */
+    .trust-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      text-align: center;
+    }
+    .trust-item {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+    }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 18px; }
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 28px; text-align: center; }
+    .section-head .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      background: #CCFBF1;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .section-head h2 { margin: 0 0 8px; color: var(--navy); font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.02em; }
+    .section-head p { margin: 0 auto; color: var(--muted); max-width: 620px; }
+
+    /* Pricing cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(238px, 1fr)); gap: 20px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(11, 37, 69, 0.05);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .price-tag {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 8px 0 4px;
+    .tier-card { cursor: pointer; }
+    .tier-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--teal);
+      box-shadow: 0 16px 32px rgba(11, 37, 69, 0.11);
     }
-    .price-tag span { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .tier-card.selected {
+      border: 2px solid var(--teal);
+      box-shadow: 0 0 0 4px var(--teal-glow), 0 16px 32px rgba(11, 37, 69, 0.12);
+    }
+    .tier-card.featured {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-2) 100%);
+      color: #fff;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(11, 37, 69, 0.26);
+    }
+    .tier-card.featured:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 22px 44px rgba(212, 160, 23, 0.28);
+    }
+    .tier-card.featured.selected {
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.35), 0 22px 44px rgba(11, 37, 69, 0.3);
+    }
     .tier-label {
       display: inline-block;
       background: #F0FDFA;
       color: var(--teal-dark);
       border: 1px solid #99F6E4;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
+    .tier-card.featured .tier-label {
+      background: rgba(212, 160, 23, 0.2);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+    .tier-card h3 { margin: 12px 0 4px; font-size: 1.25rem; }
+    .price-tag {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .price-tag span { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .tier-card.featured .price-tag { color: var(--gold-light); }
+    .tier-card.featured .price-tag span { color: rgba(255,255,255,0.75); }
+    .perks {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .tier-card.featured .perks { color: rgba(255,255,255,0.88); }
+    .perks li::before {
+      content: "✓ ";
+      color: var(--teal);
+      font-weight: 800;
+    }
+    .tier-card.featured .perks li::before { color: var(--gold-light); }
+    .select-chip {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid #CBD5E1;
+      transition: all 0.16s ease;
+    }
+    .tier-card.selected .select-chip {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .tier-card.featured .select-chip {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .tier-card.featured.selected .select-chip {
+      background: var(--gold-light);
+      color: var(--navy);
+      border-color: var(--gold-light);
+    }
+
+    /* How it works */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* Team cards */
+    .team-card { text-align: center; align-items: center; }
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 12px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(11, 37, 69, 0.16);
+    }
+    .av-1 { background: linear-gradient(135deg, var(--navy), var(--teal)); }
+    .av-2 { background: linear-gradient(135deg, #0F766E, #14B8A6); }
+    .av-3 { background: linear-gradient(135deg, #1E3A8A, #0D9488); }
+    .av-4 { background: linear-gradient(135deg, #0B2545, #D4A017); }
     .role-badge {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #78350F;
       background: #FEF3C7;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
+    .team-card h3 { margin: 0 0 6px; }
+    .team-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
+    /* Form */
     .form-box {
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--border);
-      border-top: 4px solid var(--teal);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 10px 28px rgba(11, 37, 69, 0.06);
+      border-top: 5px solid var(--teal);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 14px 36px rgba(11, 37, 69, 0.08);
+      max-width: 820px;
+      margin: 0 auto;
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+    .selected-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
     }
+    .selected-banner strong { color: var(--navy); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    label { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 9px;
-      border: 1px solid #CBD5E1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
       font-family: inherit;
-      font-size: 0.96rem;
-      background: #fff;
+      font-size: 0.95rem;
+      background: #F8FAFC;
+      transition: all 0.15s ease;
     }
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(13, 148, 136, 0.25);
+      outline: none;
+      background: #fff;
       border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-glow);
     }
     .submit-btn {
       cursor: pointer;
-      background: var(--navy);
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 100%);
       color: #fff;
       border: none;
-      padding: 13px 22px;
-      border-radius: 10px;
-      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 800;
       font-size: 1rem;
+      box-shadow: 0 10px 24px rgba(11, 37, 69, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .submit-btn:hover { background: var(--teal-dark); }
-    .note { margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
-    .note a { color: var(--teal-dark); font-weight: 600; }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(13, 148, 136, 0.35); }
+    .note { margin-top: 14px; font-size: 0.88rem; color: var(--muted); text-align: center; }
+    .note a { color: var(--teal-dark); font-weight: 700; }
 
+    /* Footer */
     footer {
-      background: var(--navy);
+      background: var(--navy-deep);
       color: rgba(255,255,255,0.85);
-      padding: 34px 0;
+      padding: 36px 0;
       border-top: 3px solid var(--gold);
     }
     .footer-grid {
@@ -271,24 +498,20 @@
       align-items: center;
       gap: 16px;
     }
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
     .footer-logo {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 999px;
       background: #FFFFFF;
       padding: 2px;
       object-fit: contain;
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--gold);
       flex-shrink: 0;
     }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
     .footer-links a {
-      color: #FDE68A;
+      color: var(--gold-light);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.94rem;
@@ -307,6 +530,7 @@
       </a>
       <nav class="nav-links">
         <a href="#pricing" data-i18n="navPricing">Fees</a>
+        <a href="#how" data-i18n="navHow">How It Works</a>
         <a href="#team" data-i18n="navTeam">Team</a>
         <a href="#register" data-i18n="navRegister">Register</a>
         <a href="./privacy.html" data-i18n="privacyLink">Privacy Policy</a>
@@ -320,12 +544,15 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="pill" data-i18n="pill">Online Tuition · Maldives</span>
-          <h1 data-i18n="heroTitle">Clear, Structured Online Tuition for Every Grade</h1>
-          <p data-i18n="heroSubtitle">Bilingual English &amp; Dhivehi support, transparent monthly tiers, and direct WhatsApp enrollment with Bank of Maldives (BML) payment confirmation.</p>
+          <span class="pill"><span class="dot"></span><span data-i18n="pill">Now Enrolling · Online Tuition (Maldives)</span></span>
+          <h1>
+            <span data-i18n="heroTitleMain">Learn Smarter. Grow Faster.</span>
+            <span class="accent" data-i18n="heroTitleAccent">Excel Online.</span>
+          </h1>
+          <p data-i18n="heroSubtitle">Interactive, bilingual English &amp; Dhivehi tuition designed for real progress—with transparent monthly fees and instant WhatsApp registration.</p>
           <div class="cta-row">
             <a class="btn-primary" href="#register" data-i18n="ctaRegister">Register via WhatsApp</a>
-            <a class="btn-secondary" href="#pricing" data-i18n="ctaFees">View Monthly Fees</a>
+            <a class="btn-secondary" href="#pricing" data-i18n="ctaFees">Explore Tuition Tiers</a>
           </div>
         </div>
         <aside class="hero-card">
@@ -334,43 +561,110 @@
             <li><span data-i18n="q1">Grades 3–5</span><strong>MVR 350</strong></li>
             <li><span data-i18n="q2">Grades 6–7</span><strong>MVR 400</strong></li>
             <li><span data-i18n="q3">Grade 8</span><strong>MVR 450</strong></li>
-            <li><span data-i18n="q4">Private 1-on-1</span><strong>MVR 700</strong></li>
+            <li class="vip"><span data-i18n="q4">★ Private 1-on-1</span><strong>MVR 700</strong></li>
           </ul>
         </aside>
       </div>
     </section>
 
+    <div class="trust-strip">
+      <div class="wrap trust-grid">
+        <div class="trust-item" data-i18n="tr1">Bilingual: English &amp; Dhivehi</div>
+        <div class="trust-item" data-i18n="tr2">BML Transfer Confirmation</div>
+        <div class="trust-item" data-i18n="tr3">Direct WhatsApp Support</div>
+        <div class="trust-item" data-i18n="tr4">Grades 3–8 + Private 1-on-1</div>
+      </div>
+    </div>
+
     <section id="pricing">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="pricingTitle">Monthly Tuition Tiers</h2>
-          <p data-i18n="pricingDesc">Simple monthly pricing in MVR. Confirm payment by sharing your BML transfer slip on WhatsApp.</p>
+          <span class="eyebrow" data-i18n="feeEye">Tuition Plans</span>
+          <h2 data-i18n="pricingTitle">Pick the Plan That Fits Your Child</h2>
+          <p data-i18n="pricingDesc">Click any card to auto-select it in the registration form below. Confirm enrollment by sharing your BML slip on WhatsApp.</p>
         </div>
         <div class="grid-4">
-          <article class="card">
-            <span class="tier-label" data-i18n="t1Label">Foundation</span>
-            <h3 data-i18n="t1Name">Grades 3–5</h3>
-            <div class="price-tag">MVR 350 <span>/ mo</span></div>
-            <p data-i18n="t1Desc">Core numeracy, reading, and guided homework support.</p>
+          <article class="card tier-card selected" data-tier="Grades 3–5 (MVR 350)" onclick="selectTier(this, true)">
+            <div>
+              <span class="tier-label" data-i18n="t1Label">Foundation</span>
+              <h3 data-i18n="t1Name">Grades 3–5</h3>
+              <div class="price-tag">MVR 350 <span data-i18n="perMo">/ mo</span></div>
+              <ul class="perks">
+                <li data-i18n="p1a">Core numeracy &amp; reading</li>
+                <li data-i18n="p1b">Guided homework support</li>
+                <li data-i18n="p1c">Parent progress updates</li>
+              </ul>
+            </div>
+            <span class="select-chip">Selected ✓</span>
           </article>
-          <article class="card">
-            <span class="tier-label" data-i18n="t2Label">Intermediate</span>
-            <h3 data-i18n="t2Name">Grades 6–7</h3>
-            <div class="price-tag">MVR 400 <span>/ mo</span></div>
-            <p data-i18n="t2Desc">Subject mastery, exam prep, and weekly practice checks.</p>
+
+          <article class="card tier-card" data-tier="Grades 6–7 (MVR 400)" onclick="selectTier(this, true)">
+            <div>
+              <span class="tier-label" data-i18n="t2Label">Intermediate</span>
+              <h3 data-i18n="t2Name">Grades 6–7</h3>
+              <div class="price-tag">MVR 400 <span data-i18n="perMo">/ mo</span></div>
+              <ul class="perks">
+                <li data-i18n="p2a">Structured subject mastery</li>
+                <li data-i18n="p2b">Exam prep &amp; past papers</li>
+                <li data-i18n="p2c">Weekly practice checks</li>
+              </ul>
+            </div>
+            <span class="select-chip">Select Tier</span>
           </article>
-          <article class="card">
-            <span class="tier-label" data-i18n="t3Label">Upper</span>
-            <h3 data-i18n="t3Name">Grade 8</h3>
-            <div class="price-tag">MVR 450 <span>/ mo</span></div>
-            <p data-i18n="t3Desc">Focused concept reinforcement and structured revision.</p>
+
+          <article class="card tier-card" data-tier="Grade 8 (MVR 450)" onclick="selectTier(this, true)">
+            <div>
+              <span class="tier-label" data-i18n="t3Label">Upper</span>
+              <h3 data-i18n="t3Name">Grade 8</h3>
+              <div class="price-tag">MVR 450 <span data-i18n="perMo">/ mo</span></div>
+              <ul class="perks">
+                <li data-i18n="p3a">Deep concept reinforcement</li>
+                <li data-i18n="p3b">Structured revision blocks</li>
+                <li data-i18n="p3c">Targeted test feedback</li>
+              </ul>
+            </div>
+            <span class="select-chip">Select Tier</span>
           </article>
-          <article class="card">
-            <span class="tier-label" data-i18n="t4Label">Tailored</span>
-            <h3 data-i18n="t4Name">Private 1-on-1</h3>
-            <div class="price-tag">MVR 700 <span>/ mo</span></div>
-            <p data-i18n="t4Desc">Dedicated individual pacing and custom study plans.</p>
+
+          <article class="card tier-card featured" data-tier="Private 1-on-1 (MVR 700)" onclick="selectTier(this, true)">
+            <div>
+              <span class="tier-label" data-i18n="t4Label">★ Spotlight · 1-on-1</span>
+              <h3 data-i18n="t4Name">Private 1-on-1</h3>
+              <div class="price-tag">MVR 700 <span data-i18n="perMo">/ mo</span></div>
+              <ul class="perks">
+                <li data-i18n="p4a">Dedicated 1-on-1 teacher focus</li>
+                <li data-i18n="p4b">Custom pace &amp; study plan</li>
+                <li data-i18n="p4c">Priority scheduling slots</li>
+              </ul>
+            </div>
+            <span class="select-chip">Choose 1-on-1</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="howEye">Simple Enrollment</span>
+          <h2 data-i18n="howTitle">Get Started in 3 Easy Steps</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="s1Title">Choose a Tier</h3>
+            <p data-i18n="s1Desc">Tap any tuition plan above—from Grades 3–5 to our spotlight Private 1-on-1 sessions.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="s2Title">Send on WhatsApp</h3>
+            <p data-i18n="s2Desc">Fill the short form to open a pre-filled WhatsApp message to +960 7490142.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="s3Title">Share BML Slip</h3>
+            <p data-i18n="s3Desc">Confirm your slot by sending your BML transfer slip and receive your class schedule.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -378,26 +672,31 @@
     <section id="team">
       <div class="wrap">
         <div class="section-head">
+          <span class="eyebrow" data-i18n="teamEye">Meet the Team</span>
           <h2 data-i18n="teamTitle">Team &amp; Instructors</h2>
           <p data-i18n="teamDesc">Operations, accounting, and teaching handled directly by our core team.</p>
         </div>
         <div class="grid-4">
-          <article class="card">
+          <article class="card team-card">
+            <div class="avatar av-1">M</div>
             <span class="role-badge" data-i18n="rMakin">Ops · Tech · Accounting</span>
             <h3>Makin</h3>
             <p data-i18n="dMakin">Registrations, platform setup, BML verification, and accounting.</p>
           </article>
-          <article class="card">
+          <article class="card team-card">
+            <div class="avatar av-2">I</div>
             <span class="role-badge" data-i18n="rTeacher">Instructor</span>
             <h3>Ifsha</h3>
             <p data-i18n="dTeacher">Online tuition classes, student feedback, and progress tracking.</p>
           </article>
-          <article class="card">
+          <article class="card team-card">
+            <div class="avatar av-3">A</div>
             <span class="role-badge" data-i18n="rTeacher2">Instructor</span>
             <h3>Alvin</h3>
             <p data-i18n="dTeacher">Online tuition classes, student feedback, and progress tracking.</p>
           </article>
-          <article class="card">
+          <article class="card team-card">
+            <div class="avatar av-4">Ah</div>
             <span class="role-badge" data-i18n="rTeacher3">Instructor</span>
             <h3>Ahoo</h3>
             <p data-i18n="dTeacher">Online tuition classes, student feedback, and progress tracking.</p>
@@ -406,21 +705,26 @@
       </div>
     </section>
 
-    <section id="register">
+    <section id="register" style="padding-top:24px;">
       <div class="wrap">
         <div class="section-head">
+          <span class="eyebrow" data-i18n="regEye">Instant Booking</span>
           <h2 data-i18n="regTitle">Online Registration</h2>
-          <p data-i18n="regDesc">Fill out the details below to open a pre-filled WhatsApp message to +960 7490142.</p>
+          <p data-i18n="regDesc">Complete the form below to send a pre-filled WhatsApp registration directly to +960 7490142.</p>
         </div>
         <form class="form-box" onsubmit="sendWhatsApp(event)">
+          <div class="selected-banner">
+            <span data-i18n="selectedPlanLabel">Selected Plan:</span>
+            <strong id="selectedBannerText">Grades 3–5 — MVR 350</strong>
+          </div>
           <div class="form-grid">
             <div class="field">
               <label for="studentName" data-i18n="lblStudent">Student Name</label>
-              <input id="studentName" type="text" required placeholder="e.g. Aishath" />
+              <input id="studentName" type="text" required placeholder="e.g. Aishath" data-placeholder="phName" />
             </div>
             <div class="field">
               <label for="tierSelect" data-i18n="lblTier">Grade / Tier</label>
-              <select id="tierSelect">
+              <select id="tierSelect" onchange="syncCardsFromSelect()">
                 <option value="Grades 3–5 (MVR 350)" data-opt="tier35">Grades 3–5 — MVR 350</option>
                 <option value="Grades 6–7 (MVR 400)" data-opt="tier67">Grades 6–7 — MVR 400</option>
                 <option value="Grade 8 (MVR 450)" data-opt="tier8">Grade 8 — MVR 450</option>
@@ -438,15 +742,15 @@
             </div>
             <div class="field">
               <label for="parentPhone" data-i18n="lblPhone">Parent WhatsApp</label>
-              <input id="parentPhone" type="tel" required placeholder="+960 7XXXXXX" />
+              <input id="parentPhone" type="tel" required placeholder="+960 7XXXXXX" data-placeholder="phPhone" />
             </div>
             <div class="field full">
               <label for="notes" data-i18n="lblNotes">Subjects / Notes</label>
-              <textarea id="notes" rows="3" placeholder="Subjects needed, preferred schedule, or BML slip note..."></textarea>
+              <textarea id="notes" rows="3" placeholder="Subjects needed, preferred schedule, or BML slip note..." data-placeholder="phNotes"></textarea>
             </div>
           </div>
-          <div class="cta-row" style="margin-top:18px;">
-            <button type="submit" class="submit-btn" data-i18n="btnSubmit">Send Registration on WhatsApp</button>
+          <div style="margin-top:20px;">
+            <button type="submit" class="submit-btn" data-i18n="btnSubmit">Send Registration on WhatsApp →</button>
           </div>
           <p class="note">
             <span data-i18n="notePrefix">By registering, you agree to our</span>
@@ -478,26 +782,38 @@
     const copy = {
       en: {
         dir: 'ltr', lang: 'en', btn: 'ދިވެހި',
-        brand: 'BrightPath Institute', navPricing: 'Fees', navTeam: 'Team', navRegister: 'Register',
+        brand: 'BrightPath Institute', navPricing: 'Fees', navHow: 'How It Works', navTeam: 'Team', navRegister: 'Register',
         privacyLink: 'Privacy Policy', termsLink: 'Terms & Conditions',
-        pill: 'Online Tuition · Maldives',
-        heroTitle: 'Clear, Structured Online Tuition for Every Grade',
-        heroSubtitle: 'Bilingual English & Dhivehi support, transparent monthly tiers, and direct WhatsApp enrollment with Bank of Maldives (BML) payment confirmation.',
-        ctaRegister: 'Register via WhatsApp', ctaFees: 'View Monthly Fees',
-        quickRates: 'Monthly Fee Summary', q1: 'Grades 3–5', q2: 'Grades 6–7', q3: 'Grade 8', q4: 'Private 1-on-1',
-        pricingTitle: 'Monthly Tuition Tiers', pricingDesc: 'Simple monthly pricing in MVR. Confirm payment by sharing your BML transfer slip on WhatsApp.',
-        t1Label: 'Foundation', t1Name: 'Grades 3–5', t1Desc: 'Core numeracy, reading, and guided homework support.',
-        t2Label: 'Intermediate', t2Name: 'Grades 6–7', t2Desc: 'Subject mastery, exam prep, and weekly practice checks.',
-        t3Label: 'Upper', t3Name: 'Grade 8', t3Desc: 'Focused concept reinforcement and structured revision.',
-        t4Label: 'Tailored', t4Name: 'Private 1-on-1', t4Desc: 'Dedicated individual pacing and custom study plans.',
-        teamTitle: 'Team & Instructors', teamDesc: 'Operations, accounting, and teaching handled directly by our core team.',
+        pill: 'Now Enrolling · Online Tuition (Maldives)',
+        heroTitleMain: 'Learn Smarter. Grow Faster.',
+        heroTitleAccent: 'Excel Online.',
+        heroSubtitle: 'Interactive, bilingual English & Dhivehi tuition designed for real progress—with transparent monthly fees and instant WhatsApp registration.',
+        ctaRegister: 'Register via WhatsApp', ctaFees: 'Explore Tuition Tiers',
+        quickRates: 'Monthly Fee Summary', q1: 'Grades 3–5', q2: 'Grades 6–7', q3: 'Grade 8', q4: '★ Private 1-on-1',
+        tr1: 'Bilingual: English & Dhivehi', tr2: 'BML Transfer Confirmation', tr3: 'Direct WhatsApp Support', tr4: 'Grades 3–8 + Private 1-on-1',
+        feeEye: 'Tuition Plans', pricingTitle: 'Pick the Plan That Fits Your Child',
+        pricingDesc: 'Click any card to auto-select it in the registration form below. Confirm enrollment by sharing your BML slip on WhatsApp.',
+        perMo: '/ mo',
+        t1Label: 'Foundation', t1Name: 'Grades 3–5', p1a: 'Core numeracy & reading', p1b: 'Guided homework support', p1c: 'Parent progress updates',
+        t2Label: 'Intermediate', t2Name: 'Grades 6–7', p2a: 'Structured subject mastery', p2b: 'Exam prep & past papers', p2c: 'Weekly practice checks',
+        t3Label: 'Upper', t3Name: 'Grade 8', p3a: 'Deep concept reinforcement', p3b: 'Structured revision blocks', p3c: 'Targeted test feedback',
+        t4Label: '★ Spotlight · 1-on-1', t4Name: 'Private 1-on-1', p4a: 'Dedicated 1-on-1 teacher focus', p4b: 'Custom pace & study plan', p4c: 'Priority scheduling slots',
+        howEye: 'Simple Enrollment', howTitle: 'Get Started in 3 Easy Steps',
+        s1Title: 'Choose a Tier', s1Desc: 'Tap any tuition plan above—from Grades 3–5 to our spotlight Private 1-on-1 sessions.',
+        s2Title: 'Send on WhatsApp', s2Desc: 'Fill the short form to open a pre-filled WhatsApp message to +960 7490142.',
+        s3Title: 'Share BML Slip', s3Desc: 'Confirm your slot by sending your BML transfer slip and receive your class schedule.',
+        teamEye: 'Meet the Team', teamTitle: 'Team & Instructors', teamDesc: 'Operations, accounting, and teaching handled directly by our core team.',
         rMakin: 'Ops · Tech · Accounting', dMakin: 'Registrations, platform setup, BML verification, and accounting.',
         rTeacher: 'Instructor', rTeacher2: 'Instructor', rTeacher3: 'Instructor',
         dTeacher: 'Online tuition classes, student feedback, and progress tracking.',
-        regTitle: 'Online Registration', regDesc: 'Fill out the details below to open a pre-filled WhatsApp message to +960 7490142.',
+        regEye: 'Instant Booking', regTitle: 'Online Registration',
+        regDesc: 'Complete the form below to send a pre-filled WhatsApp registration directly to +960 7490142.',
+        selectedPlanLabel: 'Selected Plan:',
         lblStudent: 'Student Name', lblTier: 'Grade / Tier', lblTeacher: 'Preferred Teacher', lblPhone: 'Parent WhatsApp', lblNotes: 'Subjects / Notes',
-        btnSubmit: 'Send Registration on WhatsApp', waLabel: 'WhatsApp: +960 7490142',
+        phName: 'e.g. Aishath', phPhone: '+960 7XXXXXX', phNotes: 'Subjects needed, preferred schedule, or BML slip note...',
+        btnSubmit: 'Send Registration on WhatsApp →', waLabel: 'WhatsApp: +960 7490142',
         notePrefix: 'By registering, you agree to our', noteAnd: 'and',
+        selectLabel: 'Select Tier', selectedLabel: 'Selected ✓', spotlightLabel: 'Choose 1-on-1',
         opts: {
           tier35: 'Grades 3–5 — MVR 350',
           tier67: 'Grades 6–7 — MVR 400',
@@ -508,26 +824,38 @@
       },
       dv: {
         dir: 'rtl', lang: 'dv', btn: 'English',
-        brand: 'ބްރައިޓްޕާތު އިންސްޓިޓިއުޓް', navPricing: 'ފީތައް', navTeam: 'ޓީމު', navRegister: 'ރަޖިސްޓަރީ',
+        brand: 'ބްރައިޓްޕާތު އިންސްޓިޓިއުޓް', navPricing: 'ފީތައް', navHow: 'ގޮތް', navTeam: 'ޓީމު', navRegister: 'ރަޖިސްޓަރީ',
         privacyLink: 'ޒާތީ މަޢުލޫމާތުގެ ސިޔާސަތު', termsLink: 'ޝަރުޠުތަކާއި ޤަވާޢިދު',
-        pill: 'އޮންލައިން ޓިއުޝަން · ދިވެހިރާއްޖެ',
-        heroTitle: 'ކޮންމެ ގްރޭޑަކަށް ސާފު، އިންތިޒާމުވެފައިވާ އޮންލައިން ޓިއުޝަން',
-        heroSubtitle: 'އިނގިރޭސި އަދި ދިވެހި އެހީތެރިކަމާއެކު، ސާފު މަހު ފީ އަދި ބީއެމްއެލް ސްލިޕާއެކު ވަޓްސްއެޕް މެދުވެރިކޮށް ރަޖިސްޓަރީ ކުރުން.',
-        ctaRegister: 'ވަޓްސްއެޕް މެދުވެރިކޮށް ރަޖިސްޓަރީ', ctaFees: 'މަހު ފީ ބައްލަވާ',
-        quickRates: 'މަހު ފީގެ ޚުލާޞާ', q1: 'ގްރޭޑް 3–5', q2: 'ގްރޭޑް 6–7', q3: 'ގްރޭޑް 8', q4: 'ޕްރައިވެޓް 1-އޮން-1',
-        pricingTitle: 'މަހު ޓިއުޝަން ފީތައް', pricingDesc: 'ރުފިޔާއިން މަހު ފީ. ބީއެމްއެލް ޓްރާންސްފަރ ސްލިޕް ވަޓްސްއެޕް އިން ފޮނުއްވާ.',
-        t1Label: 'ބިންގާ', t1Name: 'ގްރޭޑް 3–5', t1Desc: 'ހިސާބު، ކިޔުން، އަދި ހޯމްވޯކް އެހީތެރިކަން.',
-        t2Label: 'މެދު', t2Name: 'ގްރޭޑް 6–7', t2Desc: 'މާއްދާތަކުގެ ފަރިތަކުރުން އަދި ޓެސްޓް ތައްޔާރީ.',
-        t3Label: 'މަތީ', t3Name: 'ގްރޭޑް 8', t3Desc: 'ފުންކޮށް ފަހުމުކޮށްދިނުމާއި މުރާޖަޢާ.',
-        t4Label: 'ޚާއްޞަ', t4Name: 'ޕްރައިވެޓް 1-އޮން-1', t4Desc: 'ވަކި ދަރިވަރަކަށް ޚާއްޞަ ޕްލޭން.',
-        teamTitle: 'ޓީމު އަދި ޓީޗަރުން', teamDesc: 'ހިންގުމާއި، ހިސާބު ކިތާބު އަދި ކިޔަވައިދިނުން.',
+        pill: 'ރަޖިސްޓަރީ ހުޅުވިފައި · އޮންލައިން ޓިއުޝަން',
+        heroTitleMain: 'އަވަހަށް ދަސްކުރޭ. ކުރިއަރާ.',
+        heroTitleAccent: 'އޮންލައިންކޮށް ކާމިޔާބު ހޯދާ.',
+        heroSubtitle: 'އިނގިރޭސި އަދި ދިވެހި ބަހުން، ޝައުޤުވެރި އޮންލައިން ޓިއުޝަން—ސާފު މަހު ފީ އަދި ވަޓްސްއެޕް މެދުވެރިކޮށް ފަސޭހަ ރަޖިސްޓަރީ.',
+        ctaRegister: 'ވަޓްސްއެޕް މެދުވެރިކޮށް ރަޖިސްޓަރީ', ctaFees: 'ޓަޔަރތައް ބައްލަވާ',
+        quickRates: 'މަހު ފީގެ ޚުލާޞާ', q1: 'ގްރޭޑް 3–5', q2: 'ގްރޭޑް 6–7', q3: 'ގްރޭޑް 8', q4: '★ ޕްރައިވެޓް 1-އޮން-1',
+        tr1: 'އިނގިރޭސި އަދި ދިވެހި', tr2: 'ބީއެމްއެލް ޓްރާންސްފަރ ސްލިޕް', tr3: 'ސީދާ ވަޓްސްއެޕް އެހީތެރިކަން', tr4: 'ގްރޭޑް 3–8 + 1-އޮން-1',
+        feeEye: 'ޓިއުޝަން ޕްލޭންތައް', pricingTitle: 'ދަރިފުޅަށް އެކަށޭނަ ޕްލޭން ޚިޔާރުކުރައްވާ',
+        pricingDesc: 'ރަޖިސްޓަރީ ފޯމުގައި ޓަޔަރ ޚިޔާރުކުރުމަށް ކާޑަށް ފިތާލައްވާ. ބީއެމްއެލް ސްލިޕް ވަޓްސްއެޕް އިން ފޮނުއްވާ.',
+        perMo: '/ މަހު',
+        t1Label: 'ބިންގާ', t1Name: 'ގްރޭޑް 3–5', p1a: 'ހިސާބު އަދި ކިޔުން', p1b: 'ހޯމްވޯކް އެހީތެރިކަން', p1c: 'ބެލެނިވެރިންނަށް އަޕްޑޭޓް',
+        t2Label: 'މެދު', t2Name: 'ގްރޭޑް 6–7', p2a: 'މާއްދާތަކުގެ ފަރިތަކުރުން', p2b: 'ޓެސްޓް ތައްޔާރީ', p2c: 'ހަފުތާގެ ޕްރެކްޓިސް',
+        t3Label: 'މަތީ', t3Name: 'ގްރޭޑް 8', p3a: 'ފުންކޮށް ފަހުމުކޮށްދިނުން', p3b: 'އިންތިޒާމުވެފައިވާ މުރާޖަޢާ', p3c: 'ފީޑްބެކް އަދި އިޞްލާޙު',
+        t4Label: '★ ޚާއްޞަ · 1-އޮން-1', t4Name: 'ޕްރައިވެޓް 1-އޮން-1', p4a: 'ޓީޗަރުގެ ސީދާ ސަމާލުކަން', p4b: 'ޚާއްޞަ ސްޓަޑީ ޕްލޭން', p4c: 'އިސްކަންދޭ ގަޑިތައް',
+        howEye: 'ފަސޭހަ ރަޖިސްޓަރީ', howTitle: '3 ފިޔަވަޅުން ފަށްޓަވާ',
+        s1Title: 'ޓަޔަރ ޚިޔާރުކުރައްވާ', s1Desc: 'މަތީގައިވާ ކާޑުތަކުން ބޭނުންވާ ޕްލޭނަށް ފިތާލައްވާ.',
+        s2Title: 'ވަޓްސްއެޕް އިން ފޮނުއްވާ', s2Desc: 'ފޯމު ފުރިހަމަކޮށް +960 7490142 އަށް މެސެޖު ފޮނުއްވާ.',
+        s3Title: 'ބީއެމްއެލް ސްލިޕް', s3Desc: 'ސްލިޕް ފޮނުއްވުމުން ކްލާސް ގަޑިތައް ލިބިވަޑައިގަންނަވާނެ.',
+        teamEye: 'އަޅުގަނޑުމެންގެ ޓީމު', teamTitle: 'ޓީމު އަދި ޓީޗަރުން', teamDesc: 'ހިންގުމާއި، ހިސާބު ކިތާބު އަދި ކިޔަވައިދިނުން.',
         rMakin: 'ހިންގުން · ޓެކް · ހިސާބު', dMakin: 'ރަޖިސްޓަރީ، ޕްލެޓްފޯމް، ބީއެމްއެލް ކަށަވަރުކުރުން، އަދި ހިސާބު.',
         rTeacher: 'ޓީޗަރު', rTeacher2: 'ޓީޗަރު', rTeacher3: 'ޓީޗަރު',
         dTeacher: 'އޮންލައިން ކްލާސްތައް، ފީޑްބެކް، އަދި ކުރިއެރުން ބެލުން.',
-        regTitle: 'އޮންލައިން ރަޖިސްޓަރީ', regDesc: 'ތިރީގެ މަޢުލޫމާތު ފުރިހަމަކޮށް +960 7490142 އަށް ވަޓްސްއެޕް މެސެޖު ފޮނުއްވާ.',
+        regEye: 'ވަގުތުން ބުކްކުރައްވާ', regTitle: 'އޮންލައިން ރަޖިސްޓަރީ',
+        regDesc: 'ތިރީގެ މަޢުލޫމާތު ފުރިހަމަކޮށް +960 7490142 އަށް ވަޓްސްއެޕް މެސެޖު ފޮނުއްވާ.',
+        selectedPlanLabel: 'ޚިޔާރުކުރެވުނު ޕްލޭން:',
         lblStudent: 'ދަރިވަރުގެ ނަން', lblTier: 'ގްރޭޑް / ޓަޔަރ', lblTeacher: 'އިޚުތިޔާރުކުރާ ޓީޗަރު', lblPhone: 'ބެލެނިވެރިޔާގެ ވަޓްސްއެޕް', lblNotes: 'މާއްދާތައް / ނޯޓްސް',
-        btnSubmit: 'ވަޓްސްއެޕް މެދުވެރިކޮށް ފޮނުވާ', waLabel: 'ވަޓްސްއެޕް: +960 7490142',
+        phName: 'މިސާލު: ޢާއިޝަތު', phPhone: '+960 7XXXXXX', phNotes: 'ބޭނުންވާ މާއްދާތައް، ގަޑި، ނުވަތަ ބީއެމްއެލް ސްލިޕް ނޯޓް...',
+        btnSubmit: 'ވަޓްސްއެޕް މެދުވެރިކޮށް ފޮނުވާ →', waLabel: 'ވަޓްސްއެޕް: +960 7490142',
         notePrefix: 'ރަޖިސްޓަރީ ކުރުމުން، ތިޔަފަރާތުން', noteAnd: 'އަދި',
+        selectLabel: 'ޓަޔަރ ޚިޔާރުކުރޭ', selectedLabel: 'ޚިޔާރުކުރެވިފައި ✓', spotlightLabel: '1-އޮން-1 ޚިޔާރުކުރޭ',
         opts: {
           tier35: 'ގްރޭޑް 3–5 — 350 ރުފިޔާ',
           tier67: 'ގްރޭޑް 6–7 — 400 ރުފިޔާ',
@@ -539,6 +867,47 @@
     };
 
     let currentLang = 'en';
+
+    function updateChips() {
+      const d = copy[currentLang];
+      document.querySelectorAll('.tier-card').forEach(card => {
+        const chip = card.querySelector('.select-chip');
+        if (!chip) return;
+        if (card.classList.contains('selected')) {
+          chip.textContent = d.selectedLabel;
+        } else if (card.classList.contains('featured')) {
+          chip.textContent = d.spotlightLabel;
+        } else {
+          chip.textContent = d.selectLabel;
+        }
+      });
+      const sel = document.getElementById('tierSelect');
+      const banner = document.getElementById('selectedBannerText');
+      if (sel && banner) {
+        banner.textContent = sel.options[sel.selectedIndex]?.text || sel.value;
+      }
+    }
+
+    function selectTier(card, shouldScroll = false) {
+      const value = card.getAttribute('data-tier');
+      const select = document.getElementById('tierSelect');
+      if (select) select.value = value;
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      updateChips();
+      if (shouldScroll) {
+        document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function syncCardsFromSelect() {
+      const val = document.getElementById('tierSelect').value;
+      document.querySelectorAll('.tier-card').forEach(card => {
+        card.classList.toggle('selected', card.getAttribute('data-tier') === val);
+      });
+      updateChips();
+    }
+
     function toggleLang() {
       currentLang = currentLang === 'en' ? 'dv' : 'en';
       const d = copy[currentLang];
@@ -549,10 +918,15 @@
         const key = el.getAttribute('data-i18n');
         if (d[key]) el.textContent = d[key];
       });
+      document.querySelectorAll('[data-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-placeholder');
+        if (d[key]) el.setAttribute('placeholder', d[key]);
+      });
       document.querySelectorAll('[data-opt]').forEach(opt => {
         const key = opt.getAttribute('data-opt');
         if (d.opts && d.opts[key]) opt.textContent = d.opts[key];
       });
+      updateChips();
     }
 
     function sendWhatsApp(e) {
@@ -572,6 +946,8 @@
       ].filter(Boolean).join('\n');
       window.open(`https://wa.me/9607490142?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     }
+
+    syncCardsFromSelect();
   </script>
 </body>
 </html>
